@@ -521,7 +521,12 @@ function shouldDisconnectAfterReadError(message: string) {
 
 <style scoped>
 .shell {
-  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: 20px;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
   padding: 24px;
   color: #e5edf6;
   background:
@@ -541,7 +546,6 @@ function shouldDisconnectAfterReadError(message: string) {
   grid-template-columns: 340px minmax(0, 1fr);
   gap: 20px;
   align-items: stretch;
-  margin-bottom: 20px;
 }
 
 .brand,
@@ -646,12 +650,17 @@ label span,
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
   gap: 20px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .control-panel {
   display: grid;
   gap: 14px;
   align-content: start;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
 }
 
 .panel,
@@ -779,9 +788,11 @@ button:disabled {
 }
 
 .data-panel {
-  min-height: 620px;
+  display: flex;
+  min-height: 0;
   overflow: hidden;
   padding: 0;
+  flex-direction: column;
 }
 
 .data-toolbar {
@@ -811,8 +822,9 @@ button:disabled {
 }
 
 .table-wrap {
+  flex: 1;
+  min-height: 0;
   overflow: auto;
-  max-height: calc(100vh - 190px);
 }
 
 table {
@@ -861,7 +873,11 @@ td {
 .bit-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  align-content: start;
+  flex: 1;
   gap: 10px;
+  min-height: 0;
+  overflow: auto;
   padding: 20px;
 }
 
@@ -913,7 +929,8 @@ td {
 
 .empty-state {
   display: grid;
-  min-height: 420px;
+  flex: 1;
+  min-height: 0;
   place-items: center;
   align-content: center;
   gap: 12px;
@@ -924,7 +941,6 @@ td {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 20px;
   padding: 12px 16px;
   border-radius: 8px;
 }
@@ -1068,5 +1084,12 @@ td {
 
 body {
   margin: 0;
+  overflow: hidden;
+}
+
+html,
+body,
+#app {
+  height: 100%;
 }
 </style>
